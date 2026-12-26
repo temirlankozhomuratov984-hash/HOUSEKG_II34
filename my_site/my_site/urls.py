@@ -21,6 +21,7 @@ schema_view = get_schema_view(
 
 urlpatterns = i18n_patterns(
     path('admin/', admin.site.urls),
+    path('', include('house_app.urls')),
     path('token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
     path('docs/', schema_view.with_ui('swagger', cache_timeout=0), name='schema-swagger-ui'),
 ) + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
